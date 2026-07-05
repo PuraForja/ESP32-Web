@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..,../..,../..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:esp32",
+  "hardwareFolders": "/home/rolim/.arduino15/packages/esp32/hardware/esp32/3.3.10,/home/rolim/.arduino15/packages/esp32/hardware/esp32/3.3.10",
+  "otherLibrariesFolders": "/home/rolim/Arduino/libraries",
+  "sketchLocation": "/home/rolim/freebuff-workspace/esp32-wick-ryan-site"
+}

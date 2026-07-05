@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoie — Wick Ryan</title>
+  <meta name="description" content="Faça parte da equipe de apoio de Wick Ryan. Seja voluntário ou contribua com a causa." />
+  <style>
+    @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Fraunces-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Inter-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/Inter-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/Orbitron-latin.woff2') format('woff2'); }
+    @font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/Orbitron-latin.woff2') format('woff2'); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0a0a0a; color: #f5f5f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.6;
+      background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    ::selection { background: #fcc104; color: #0a0a0a; }
+    :root {
+      --gold: #fcc104; --gold-bright: #ffd23a; --gold-deep: #c69200;
+      --bg: #0a0a0a; --fg: #f5f5f0; --card-bg: #141414;
+      --muted: #a8a8a0; --border: rgba(255,255,255,0.10);
+    }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 768px) { .container { padding: 0 2.5rem; } }
+    .gold { color: var(--gold); }
+    .eyebrow {
+      font-family: 'Orbitron', 'Courier New', monospace;
+      font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+      font-weight: 600; color: var(--muted);
+    }
+    @media (min-width: 480px) { .eyebrow { font-size: 0.72rem; letter-spacing: 0.32em; } }
+    .section { padding: 6rem 0; }
+    @media (min-width: 768px) { .section { padding: 9rem 0; } }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(10,10,10,0.75);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+    .nav-logo { font-family: 'Fraunces', Georgia, serif; font-size: 1.125rem; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 0.5rem; }
+    .nav-logo span:last-child { color: var(--gold); }
+    .nav-logo .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-left: 0.5rem; }
+    .nav-links { display: none; }
+    .nav-links a { color: var(--muted); font-size: 0.875rem; transition: color 250ms; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+    @media (min-width: 768px) { .nav-links { display: flex; align-items: center; gap: 2.25rem; } }
+    .nav-cta { display: none !important; }
+    @media (min-width: 768px) { .nav-cta { display: inline-flex !important; } }
+
+    /* MOBILE NAV */
+    .mobile-nav-btn {
+      display: flex; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 8px;
+    }
+    .mobile-nav-btn span {
+      display: block; width: 24px; height: 2px;
+      background: var(--fg); transition: transform 300ms, opacity 300ms;
+    }
+    .mobile-nav-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-nav-btn.active span:nth-child(2) { opacity: 0; }
+    .mobile-nav-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    @media (min-width: 768px) { .mobile-nav-btn { display: none; } }
+    .mobile-menu {
+      position: fixed; top: 4rem; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem; display: none; flex-direction: column; gap: 1rem;
+      border-bottom: 1px solid var(--border); z-index: 49;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Orbitron', 'Courier New', monospace;
+      font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05); transition: color 250ms;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .btn { margin-top: 0.5rem; text-align: center; justify-content: center; }
+    @media (min-width: 768px) {
+      .mobile-nav-btn { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.95rem 1.6rem;
+      font-family: 'Orbitron', 'Courier New', monospace;
+      font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em;
+      text-transform: uppercase; transition: transform 250ms ease, box-shadow 300ms ease;
+      cursor: pointer; border: none;
+    }
+    .btn-gold {
+      color: #0a0a0a;
+      background: linear-gradient(135deg, #ffd23a 0%, #fcc104 55%, #e6ae00 100%);
+      border: 1px solid rgba(255,210,58,0.6);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 10px 30px -10px rgba(252,193,4,0.55);
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 14px 36px -10px rgba(252,193,4,0.7); }
+    .btn-ghost {
+      color: var(--fg); background: rgba(252,193,4,0.04);
+      border: 1px solid rgba(252,193,4,0.35);
+      transition: color 250ms, border-color 250ms, background 250ms;
+    }
+    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); background: rgba(252,193,4,0.08); }
+
+    /* HERO */
+    #hero {
+      position: relative; padding-top: 8rem; padding-bottom: 5rem; overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 70% 10%, rgba(252,193,4,0.15), transparent 60%), var(--bg);
+    }
+    @media (min-width: 768px) { #hero { padding-top: 10rem; padding-bottom: 7rem; } }
+    .hero-title { font-size: 2.5rem; margin-top: 1rem; }
+    @media (min-width: 640px) { .hero-title { font-size: 3.5rem; } }
+    .hero-text { margin-top: 1.5rem; max-width: 36rem; font-size: 1rem; color: var(--muted); line-height: 1.7; }
+    @media (min-width: 768px) { .hero-text { font-size: 1.125rem; } }
+
+    /* FORM */
+    .form-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      padding: 2rem; max-width: 32rem;
+    }
+    @media (min-width: 768px) { .form-card { padding: 3rem; } }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      display: block;
+      font-family: 'Orbitron', 'Courier New', monospace;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem; font-weight: 600;
+    }
+    .form-input {
+      width: 100%; padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: var(--fg); font-family: 'Inter', sans-serif; font-size: 1rem;
+      transition: border-color 250ms; outline: none;
+    }
+    .form-input:focus { border-color: var(--gold); }
+    .form-input::placeholder { color: rgba(168,168,160,0.4); }
+    .form-note { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; line-height: 1.5; }
+
+
+    /* CARDS */
+    .info-grid { display: grid; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 640px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+    .info-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      padding: 1.5rem 2rem; transition: background 250ms;
+    }
+    .info-card:hover { background: rgba(20,20,20,0.8); }
+    .info-card-title { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .info-card-text { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+    .info-card a { color: var(--gold); transition: filter 250ms; }
+    .info-card a:hover { filter: brightness(1.2); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 3rem 0; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: 0.75rem; color: var(--muted); }
+    .footer-inner a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1), transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .apoio-grid { display: grid; gap: 3rem; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .apoio-grid { grid-template-columns: 5fr 7fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Wick <span>Ryan</span><span class="dot"></span></a>
+      <div class="nav-links">
+        <a href="index.html#sobre">Biografia</a>
+        <a href="index.html#plano">Ideias</a>
+        <a href="index.html#valores">Visão</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="apoio.html" style="color:var(--gold);">Apoie</a>
+        <a href="agenda.html">Agenda</a>
+      </div>
+      <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn btn-gold nav-cta" style="font-size:0.75rem;">
+        Falar com Wick
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+      </a>
+      <button class="mobile-nav-btn" id="mobileNavBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#sobre" onclick="closeMobileMenu()">Biografia</a>
+    <a href="index.html#plano" onclick="closeMobileMenu()">Ideias</a>
+    <a href="index.html#valores" onclick="closeMobileMenu()">Visão</a>
+    <a href="index.html#contato" onclick="closeMobileMenu()">Contato</a>
+    <a href="apoio.html" onclick="closeMobileMenu()" style="color:var(--gold);">Apoie</a>
+    <a href="agenda.html" onclick="closeMobileMenu()">Agenda</a>
+    <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.75rem;">
+      Falar com Wick
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+    </a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container fade-up">
+      <span class="eyebrow gold">Participe</span>
+      <h1 class="hero-title">Faça parte da<br><span class="gold italic">equipe de apoio.</span></h1>
+      <p class="hero-text">
+        Sua contribuição, tempo ou ideia pode fortalecer uma voz amazonense comprometida com inovação, sustentabilidade e desenvolvimento regional.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORM + INFO -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="apoio-grid">
+
+        <!-- Form Card -->
+        <div class="form-card fade-up" id="formCard">
+          <span class="eyebrow gold" style="margin-bottom:1.5rem;display:block;">Quero ser voluntário</span>
+          <div id="formFields">
+            <div class="form-group">
+              <label class="form-label" for="nome">Nome</label>
+              <input class="form-input" type="text" id="nome" placeholder="Seu nome completo" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="whatsapp">WhatsApp</label>
+              <input class="form-input" type="tel" id="whatsapp" placeholder="(99) 99999-9999" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bairro">Bairro / Cidade</label>
+              <input class="form-input" type="text" id="bairro" placeholder="Ex: Centro, Manaus" />
+            </div>
+            <button class="btn btn-gold" onclick="enviarVoluntario()" style="width:100%;justify-content:center;margin-top:0.5rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Enviar pelo WhatsApp
+            </button>
+            <p class="form-note">🔒 Seus dados serão enviados diretamente para a equipe de Wick Ryan pelo WhatsApp. Nenhuma informação é armazenada neste site.</p>
+          </div>
+
+        </div>
+
+        <!-- Info Cards -->
+        <div class="fade-up">
+          <span class="eyebrow gold" style="margin-bottom:0.75rem;display:block;">Outras formas de apoiar</span>
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-card-title">🧡 Contribua</div>
+              <p class="info-card-text">Apoie com qualquer valor via <a href="https://queroapoiar.com.br/wickryan" target="_blank" rel="noopener noreferrer">Apoia.me</a>. Campanhas futuras podem incluir financiamento coletivo para materiais de divulgação.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">💬 Grupo de Apoiadores</div>
+              <p class="info-card-text">Participe do grupo oficial no WhatsApp e acompanhe novidades, eventos e ações da campanha: <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer">Entrar no grupo</a></p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">📢 Compartilhe</div>
+              <p class="info-card-text">Siga e compartilhe o conteúdo de Wick nas redes sociais: <a href="https://www.instagram.com/wickryanam" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.youtube.com/@WickRyanAM" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://www.tiktok.com/@wickryanam" target="_blank" rel="noopener noreferrer">TikTok</a>.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">📝 Sugira Ideias</div>
+              <p class="info-card-text">Tem uma sugestão para o plano de governo ou para as redes? Mande sua ideia pelo formulário ao lado ou pelo WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="currentYear"></span> Wick Ryan. Todos os direitos reservados.</div>
+      <a href="index.html">← Voltar ao início</a>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      links: {
+        whatsapp_apoiadores: 'https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t',
+        instagram: 'https://www.instagram.com/wickryanam',
+        apoia: 'https://queroapoiar.com.br/wickryan',
+        whatsapp_number: '559999999999',
+      }
+    };
+
+    function enviarVoluntario() {
+      const nome = document.getElementById('nome').value.trim();
+      const whats = document.getElementById('whatsapp').value.trim();
+      const bairro = document.getElementById('bairro').value.trim();
+
+      if (!nome || !whats || !bairro) {
+        alert('Preencha todos os campos: Nome, WhatsApp e Bairro.');
+        return;
+      }
+
+      const texto = `Olá! Quero ser voluntário da campanha.%0A%0ANome: ${encodeURIComponent(nome)}%0AWhatsApp: ${encodeURIComponent(whats)}%0ABairro/Cidade: ${encodeURIComponent(bairro)}`;
+      const url = `https://wa.me/${CONFIG.links.whatsapp_number}?text=${texto}`;
+
+      window.location.href = url;
+    }
+
+
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('mobileNavBtn').classList.remove('active');
+    }
+
+    // Scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobileNavBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          menuBtn.classList.toggle('active');
+          mobileMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', function(e) {
+          if (mobileMenu.classList.contains('open') &&
+              !mobileMenu.contains(e.target) &&
+              !menuBtn.contains(e.target)) {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

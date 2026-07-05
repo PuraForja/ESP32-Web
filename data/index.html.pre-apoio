@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wick Ryan — Uma visão moderna para o Amazonas</title>
+  <meta name="description" content="Wick Ryan, empreendedor amazonense. Ideias, inovação e desenvolvimento regional para o futuro da Amazônia." />
+  <meta name="author" content="Wick Ryan" />
+  <meta property="og:title" content="Wick Ryan — Uma visão moderna para o Amazonas" />
+  <meta property="og:description" content="Visão estratégica, identidade amazônica e desenvolvimento regional. Conheça a trajetória e as ideias de Wick Ryan." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wick Ryan — Uma visão moderna para o Amazonas" />
+  <meta name="twitter:description" content="Visão estratégica, identidade amazônica e desenvolvimento regional." />
+
+  <style>
+    /* ===== FONTS (Google Fonts locais) ===== */
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/Fraunces-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/Inter-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/Inter-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Orbitron';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/Orbitron-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Orbitron';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/Orbitron-latin.woff2') format('woff2');
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: #0a0a0a;
+      color: #f5f5f0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      font-feature-settings: "ss01", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', 'Playfair Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-optical-sizing: auto;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    ::selection { background: #fcc104; color: #0a0a0a; }
+    ul, ol { list-style: none; }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --gold: #fcc104;
+      --gold-bright: #ffd23a;
+      --gold-deep: #c69200;
+      --bg: #0a0a0a;
+      --fg: #f5f5f0;
+      --card-bg: #141414;
+      --muted: #a8a8a0;
+      --border: rgba(255,255,255,0.10);
+      --radius: 0.25rem;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 2.5rem; }
+    }
+    .gold { color: var(--gold); }
+    .italic { font-style: italic; }
+
+
+    .eyebrow {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    @media (min-width: 480px) {
+      .eyebrow { font-size: 0.72rem; letter-spacing: 0.32em; }
+    }
+    .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent); opacity: 0.5; }
+    .divider-gold { height: 1px; background: linear-gradient(90deg, transparent, rgba(252,193,4,0.6), transparent); }
+
+    /* ===== COMPOSITION ===== */
+    .section { padding: 6rem 0; }
+    @media (min-width: 768px) { .section { padding: 9rem 0; } }
+
+
+
+    .grid-3 { display: grid; gap: 0; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .grid-4-stats { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (min-width: 768px) { .grid-4-stats { grid-template-columns: repeat(4, 1fr); } }
+
+    .grid-12 { display: grid; gap: 2.5rem; }
+    @media (min-width: 1024px) { .grid-12 { grid-template-columns: repeat(12, 1fr); } }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(10,10,10,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+    .nav-logo {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .nav-logo span:last-child { color: var(--gold); }
+    .nav-logo .dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-left: 0.5rem;
+    }
+    .nav-links { display: none; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.875rem;
+      transition: color 250ms;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; align-items: center; gap: 2.25rem; }
+    }
+    .nav-cta {
+      display: none !important;
+    }
+    @media (min-width: 768px) {
+      .nav-cta {
+        display: inline-flex !important;
+      }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.6rem;
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: transform 250ms ease, box-shadow 300ms ease, filter 250ms ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-gold {
+      color: #0a0a0a;
+      background: linear-gradient(135deg, #ffd23a 0%, #fcc104 55%, #e6ae00 100%);
+      border: 1px solid rgba(255,210,58,0.6);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 10px 30px -10px rgba(252,193,4,0.55), 0 0 40px -10px rgba(252,193,4,0.45);
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 14px 36px -10px rgba(252,193,4,0.7), 0 0 60px -8px rgba(252,193,4,0.6);
+    }
+    .btn-ghost {
+      color: var(--fg);
+      background: rgba(252,193,4,0.04);
+      border: 1px solid rgba(252,193,4,0.35);
+      transition: color 250ms ease, border-color 250ms ease, background 250ms ease, box-shadow 300ms ease;
+    }
+    .btn-ghost:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(252,193,4,0.08);
+      box-shadow: 0 0 24px -6px rgba(252,193,4,0.5);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      padding-top: 7rem;
+      padding-bottom: 5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 10%, rgba(252,193,4,0.18), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 10% 90%, rgba(252,193,4,0.10), transparent 65%),
+        linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%),
+        var(--bg);
+    }
+    @media (min-width: 768px) {
+      #hero { padding-top: 8rem; padding-bottom: 7rem; }
+    }
+    .hero-glow-1 {
+      position: absolute;
+      top: 6rem; right: 2.5rem;
+      width: 18rem; height: 18rem;
+      border-radius: 50%;
+      background: rgba(252,193,4,0.20);
+      filter: blur(120px);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      top: -2.5rem; left: 33%;
+      width: 32rem; height: 32rem;
+      border-radius: 50%;
+      background: rgba(252,193,4,0.10);
+      filter: blur(140px);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .hero-tag .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(252,193,4,0.8);
+      flex-shrink: 0;
+    }
+    .hero-tag .eyebrow.gold { color: rgba(252,193,4,0.9); }
+    .hero-tag .hairline { width: 4rem; flex-shrink: 0; }
+
+    .hero-subtitle {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 0.875rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 640px) { .hero-subtitle { font-size: 1rem; } }
+    .hero-subtitle .highlight {
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(252,193,4,0.45), 0 0 42px rgba(252,193,4,0.18);
+    }
+    .hero-title {
+      font-size: 2.75rem;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 3.75rem; } }
+    @media (min-width: 1024px) { .hero-title { font-size: 5.5rem; } }
+    .hero-title .gradient {
+      background: linear-gradient(135deg, #ffd23a 0%, #fcc104 45%, #c69200 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(252,193,4,0.35);
+    }
+    .hero-text {
+      margin-top: 2rem;
+      max-width: 36rem;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @media (min-width: 768px) { .hero-text { font-size: 1.125rem; } }
+    .hero-text strong { color: var(--fg); font-weight: 500; }
+    .hero-actions { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .hero-image-col { display: none; }
+    @media (min-width: 1024px) { .hero-image-col { display: block; grid-column: span 5; } }
+    .hero-frame {
+      position: relative;
+    }
+    .hero-frame .border-box {
+      position: absolute;
+      inset: -1rem;
+      border: 1px solid rgba(252,193,4,0.4);
+      pointer-events: none;
+    }
+    .hero-frame .glow-bg {
+      position: absolute;
+      inset: -2.5rem;
+      background: rgba(252,193,4,0.10);
+      filter: blur(64px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .hero-frame .accent-box {
+      position: absolute;
+      bottom: -1.5rem; left: -1.5rem;
+      width: 6rem; height: 6rem;
+      background: var(--gold);
+      box-shadow: 0 0 60px rgba(252,193,4,0.55);
+    }
+    /* Jaguar decorativo no Hero */
+    .hero-jaguar {
+      position: absolute;
+      left: -6rem; bottom: 2.5rem;
+      width: 28rem;
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 1023px) { .hero-jaguar { display: none; } }
+
+    .hero-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: rgba(10,10,10,0.8);
+      backdrop-filter: blur(12px);
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(252,193,4,0.4);
+      box-shadow: 0 0 30px -8px rgba(252,193,4,0.5);
+    }
+    .hero-badge .eyebrow { color: var(--gold); }
+    .hero-badge .value { font-family: 'Fraunces', Georgia, serif; font-size: 1.5rem; }
+
+    /* Image utilities */
+    .img-hero, .hero-frame img { width: 100%; aspect-ratio: 4/5; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6)); }
+    .img-about { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .img-candidato { height: 4rem; width: auto; opacity: 0.8; transition: opacity 250ms; }
+    .img-candidato:hover { opacity: 1; }
+
+    .hero-stats { margin-top: 5rem; }
+    .hero-stats .divider-gold { margin-bottom: 2.5rem; }
+    .stat-cell {
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .stat-cell:first-child { padding-left: 0; }
+    .stat-cell:last-child { padding-right: 0; }
+    @media (min-width: 768px) {
+      .stat-cell { border-right: 1px solid rgba(255,255,255,0.06); }
+      .stat-cell:last-child { border-right: none; }
+    }
+    .stat-number {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 22px rgba(252,193,4,0.35);
+      line-height: 1;
+    }
+    @media (min-width: 768px) { .stat-number { font-size: 3rem; } }
+    .stat-label {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      word-break: break-word;
+    }
+    @media (min-width: 480px) {
+      .stat-label { font-size: 0.65rem; letter-spacing: 0.32em; }
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-section {
+      border-top: 1px solid rgba(252,193,4,0.4);
+      border-bottom: 1px solid rgba(252,193,4,0.4);
+      padding: 1.5rem 0;
+      overflow: hidden;
+      background: var(--gold);
+      color: #0a0a0a;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 40s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-size: 1.875rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      font-weight: 500;
+    }
+    @media (min-width: 768px) { .marquee-item { font-size: 3rem; } }
+    .marquee-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-section { display: none; }
+    }
+
+    /* ===== ABOUT ===== */
+    #about { position: relative; overflow: hidden; }
+    .about-grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 5fr 7fr; gap: 5rem; }
+    }
+    .about-image-wrap { position: relative; }
+    @media (min-width: 1024px) {
+      .about-image-wrap { position: sticky; top: 7rem; align-self: start; }
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 8rem; height: 8rem;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+    /* Jaguar decorativo no About */
+    .about-jaguar {
+      position: absolute;
+      right: -10rem; top: 5rem;
+      width: 32rem;
+      opacity: 0.04;
+      transform: scaleX(-1);
+      pointer-events: none;
+      user-select: none;
+    }
+    .about-img-badge {
+      position: absolute;
+      top: -1rem; left: -1rem;
+      padding: 0.25rem 0.75rem;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .about-content { max-width: 40rem; }
+    .about-title { margin-top: 1rem; font-size: 2.25rem; }
+    @media (min-width: 768px) { .about-title { font-size: 3rem; } }
+    @media (min-width: 1024px) { .about-title { font-size: 3.75rem; } }
+    .about-text {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    @media (min-width: 768px) { .about-text { font-size: 1.125rem; } }
+    .about-text strong { color: var(--fg); font-weight: 500; }
+    .about-text .highlight { color: var(--fg); }
+
+    /* ===== TIMELINE ===== */
+    .timeline { margin-top: 3.5rem; }
+    .timeline-title { margin-bottom: 1.5rem; }
+    .timeline-list {
+      border-left: 1px solid rgba(252,193,4,0.5);
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .timeline-item { position: relative; }
+    .timeline-dot {
+      position: absolute;
+      left: -1.9375rem;
+      top: 0.5rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px #0a0a0a;
+    }
+    .timeline-year {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+    .timeline-text {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ===== PLAN (PROPOSALS) ===== */
+    #plano { position: relative; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .plan-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      background: url("amazon-pattern.jpg") repeat;
+      background-size: 600px;
+      user-select: none;
+    }
+    .plan-header { margin-bottom: 4rem; }
+    @media (min-width: 1024px) {
+      .plan-header { display: grid; grid-template-columns: 8fr 4fr; align-items: end; gap: 2.5rem; }
+    }
+    .plan-title { margin-top: 1rem; font-size: 2.25rem; }
+    @media (min-width: 768px) { .plan-title { font-size: 3rem; } }
+    @media (min-width: 1024px) { .plan-title { font-size: 3.75rem; } }
+    .plan-desc {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    @media (min-width: 768px) { .plan-desc { font-size: 1rem; } }
+    .plan-grid {
+      display: grid;
+      border: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .plan-grid { grid-template-columns: 1fr 1fr; } }
+    .plan-card {
+      position: relative;
+      background: var(--bg);
+      padding: 2rem;
+      transition: background 250ms;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    @media (min-width: 768px) { .plan-card { padding: 3rem; } }
+    .plan-card:hover { background: var(--card-bg); }
+    .plan-card:last-child,
+    .plan-card:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+    @media (min-width: 768px) {
+      .plan-card:nth-child(3),
+      .plan-card:nth-child(4) { border-bottom: none; }
+    }
+    .plan-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .plan-card-icon {
+      width: 1.5rem; height: 1.5rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .plan-card-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    @media (min-width: 768px) { .plan-card-title { font-size: 1.875rem; } }
+    .plan-card-text {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      max-width: 24rem;
+    }
+    @media (min-width: 768px) { .plan-card-text { font-size: 1rem; } }
+    .plan-card-arrow {
+      position: absolute;
+      bottom: 2rem; right: 2rem;
+      width: 1.25rem; height: 1.25rem;
+      color: var(--muted);
+      transition: color 250ms, transform 250ms;
+    }
+    .plan-card { cursor: pointer; touch-action: manipulation; }
+    .plan-card:hover .plan-card-arrow { color: var(--gold); transform: translate(4px, -4px); }
+    .plan-card.is-open .plan-card-arrow { color: var(--gold); transform: rotate(45deg); }
+    .plan-card-hoverline {
+      position: absolute;
+      left: 0; top: 0;
+      height: 1px; width: 0;
+      background: var(--gold);
+      transition: width 500ms;
+    }
+    .plan-card:hover .plan-card-hoverline { width: 100%; }
+    .plan-card-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 450ms ease, opacity 350ms ease, margin 350ms ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .plan-card.is-open .plan-card-detail {
+      max-height: 24rem;
+      opacity: 1;
+      margin-top: 1.25rem;
+    }
+    .plan-card-detail-inner {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(252,193,4,0.2);
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @media (min-width: 480px) {
+      .plan-card-detail-inner { padding-top: 1.25rem; font-size: 0.875rem; }
+    }
+    @media (min-width: 768px) {
+      .plan-card-detail-inner { font-size: 1rem; }
+    }
+    .plan-card-detail-inner strong { color: var(--fg); font-weight: 500; }
+
+    /* ===== VALUES ===== */
+    .values-title { margin-top: 1rem; font-size: 2.25rem; max-width: 48rem; }
+    @media (min-width: 768px) { .values-title { font-size: 3rem; } }
+    @media (min-width: 1024px) { .values-title { font-size: 3.75rem; } }
+    .value-card {
+      padding: 2rem 2.5rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 250ms;
+      position: relative;
+    }
+    @media (min-width: 768px) { .value-card { padding: 2.5rem; } }
+    .value-card:hover { background: var(--card-bg); }
+    .value-icon {
+      width: 1.75rem; height: 1.75rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .value-card-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .value-card-text {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .value-card-hoverline {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 1px; width: 0;
+      background: var(--gold);
+      transition: width 500ms;
+    }
+    .value-card:hover .value-card-hoverline { width: 100%; }
+    .value-card { cursor: pointer; touch-action: manipulation; }
+    .value-card-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 450ms ease, opacity 350ms ease, margin 350ms ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .value-card.is-open .value-card-detail {
+      max-height: 24rem;
+      opacity: 1;
+      margin-top: 1.25rem;
+    }
+    .value-card-detail-inner {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(252,193,4,0.2);
+      font-size: 0.8125rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @media (min-width: 480px) {
+      .value-card-detail-inner { padding-top: 1.25rem; font-size: 0.875rem; }
+    }
+    @media (min-width: 768px) {
+      .value-card-detail-inner { font-size: 1rem; }
+    }
+    .value-card-detail-inner strong { color: var(--fg); font-weight: 500; }
+
+    /* ===== CTA ===== */
+    #contato {
+      position: relative;
+      padding: 6rem 0;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { #contato { padding: 10rem 0; } }
+    .cta-river-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.85);
+    }
+    .cta-jaguar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 520px;
+      max-width: 60vw;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cta-title {
+      font-size: 2.25rem;
+      line-height: 1.02;
+    }
+    @media (min-width: 768px) { .cta-title { font-size: 3.75rem; } }
+    @media (min-width: 1024px) { .cta-title { font-size: 4.5rem; } }
+    .cta-text {
+      margin-top: 2rem;
+      max-width: 32rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    @media (min-width: 768px) { .cta-text { font-size: 1.125rem; } }
+    .cta-actions { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .cta-whatsapp-title {
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .cta-whatsapp-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid rgba(252,193,4,0.4);
+      color: var(--gold);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 250ms, color 250ms;
+      width: 100%;
+      justify-content: center;
+    }
+    @media (min-width: 640px) { .whatsapp-btn { width: auto; } }
+    .whatsapp-btn:hover {
+      background: var(--gold);
+      color: #0a0a0a;
+    }
+    .whatsapp-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+    /* ===== EXTERNAL LINK TOAST (Opção A) ===== */
+    .toast-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .toast-overlay.active { display: flex; }
+    .toast-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      max-width: 28rem;
+      width: 100%;
+      padding: 2rem;
+      text-align: center;
+    }
+    .toast-icon {
+      width: 3rem; height: 3rem;
+      color: var(--gold);
+      margin: 0 auto 1.25rem;
+    }
+    .toast-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.375rem;
+      margin-bottom: 0.75rem;
+    }
+    .toast-text {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .toast-steps {
+      text-align: left;
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: rgba(252,193,4,0.05);
+      border-left: 2px solid var(--gold);
+    }
+    .toast-steps li {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      padding: 0.25rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .toast-steps li::before {
+      content: "";
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .toast-box .btn { margin-top: 0.5rem; width: 100%; justify-content: center; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 5fr 3fr 4fr; } }
+    .footer-brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.875rem;
+    }
+    .footer-brand-name span { color: var(--gold); }
+    .footer-desc {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      max-width: 24rem;
+    }
+    .footer-tagline {
+      margin-top: 1.5rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.125rem;
+      color: var(--gold);
+    }
+    .footer-nav-title {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-nav a {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 250ms;
+      padding: 0.25rem 0;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-social {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    @media (min-width: 768px) { .footer-social { align-items: flex-end; } }
+    .footer-social-icons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .social-icon-link {
+      width: 2.75rem; height: 2.75rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: background 250ms, color 250ms, border-color 250ms;
+    }
+    .social-icon-link:hover {
+      background: var(--gold);
+      color: #0a0a0a;
+      border-color: var(--gold);
+    }
+    .social-icon-link svg { width: 1rem; height: 1rem; }
+
+    .footer-bottom {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .footer-bottom a { transition: color 250ms; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1s ease-out;
+    }
+    .fade-in.visible { opacity: 1; }
+
+    /* ===== MOBILE NAV TOGGLE ===== */
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-nav-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--fg);
+      transition: transform 300ms, opacity 300ms;
+    }
+    .mobile-nav-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-nav-btn.active span:nth-child(2) { opacity: 0; }
+    .mobile-nav-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    @media (min-width: 768px) { .mobile-nav-btn { display: none; } }
+
+    .mobile-menu {
+      position: fixed;
+      top: 4rem; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      z-index: 49;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Orbitron', 'Courier New', 'Consolas', monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 250ms;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu .btn { margin-top: 0.5rem; text-align: center; justify-content: center; }
+
+    @media (min-width: 768px) {
+      .mobile-nav-btn { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+  </style>
+
+  <!-- ================================================================ -->
+  <!-- 🛠️ CONFIGURACAO — Edite aqui os valores conforme necessario     -->
+  <!-- ================================================================ -->
+  <script>
+    const CONFIG = {
+      // 🌐 Rede WiFi do ESP32 (usado no toast e QR Code)
+      wifi: {
+        ssid: 'WickRyan-ESP32',     // Nome da rede WiFi
+        password: 'amazonas2025',    // Senha da rede WiFi
+        ip: '192.168.4.1',           // IP do ESP32 na rede
+      },
+      // 🔗 Links externos (WhatsApp, redes sociais)
+      links: {
+        whatsapp_apoiadores: 'https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t',
+        whatsapp_denuncias: 'https://chat.whatsapp.com/J0YiTzxdDlYLa602x2or9L?mode=gi_t',
+        instagram: 'https://www.instagram.com/wickryanam',
+        youtube: 'https://www.youtube.com/@WickRyanAM',
+        twitter: 'https://x.com/wickryanam',
+        tiktok: 'https://www.tiktok.com/@wickryanam',
+        apoia: 'https://queroapoiar.com.br/wickryan',
+      },
+      // 📱 String para gerar QR Code do WiFi (formato WIFI:S:<ssid>;T:WPA;P:<password>;;)
+      get qrCodeString() {
+        return 'WIFI:S:' + this.wifi.ssid + ';T:WPA;P:' + this.wifi.password + ';;';
+      },
+    };
+  </script>
+  <!-- ================================================================ -->
+  <!-- FIM DA CONFIGURACAO                                             -->
+  <!-- ================================================================ -->
+
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">
+        Wick <span>Ryan</span>
+        <span class="dot"></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sobre">Biografia</a>
+        <a href="#plano">Ideias</a>
+        <a href="#valores">Visão</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn btn-gold nav-cta" style="font-size:0.75rem;">
+        Falar com Wick
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+      </a>
+      <button class="mobile-nav-btn" id="mobileNavBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre" onclick="closeMobileMenu()">Biografia</a>
+    <a href="#plano" onclick="closeMobileMenu()">Ideias</a>
+    <a href="#valores" onclick="closeMobileMenu()">Visão</a>
+    <a href="#contato" onclick="closeMobileMenu()">Contato</a>
+    <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.75rem;">
+      Falar com Wick
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+    </a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <img
+      src="jaguar.png"
+      alt=""
+      aria-hidden="true"
+      class="hero-jaguar"
+    />
+
+    <div class="container grid-12" style="align-items:end;">
+      <div style="grid-column:span 7;" class="fade-up">
+        <div class="hero-tag">
+          <span class="dot"></span>
+          <span class="eyebrow gold">Amazonas · Brasil</span>
+          <span class="hairline"></span>
+          <span class="eyebrow">Voz pública</span>
+        </div>
+        <p class="hero-subtitle">
+          Por um <span class="highlight">AMAZONAS</span> mais <span class="highlight">LIVRE</span>
+        </p>
+        <h1 class="hero-title">
+          Uma visão moderna<br>
+          para o <span class="gradient">Amazonas.</span>
+        </h1>
+        <p class="hero-text">
+          <strong>Wick Ryan</strong> — empreendedor amazonense nascido em 1999, no Alto Solimões. Ideias, inovação e desenvolvimento regional para uma Amazônia mais forte, sustentável e conectada ao futuro.
+        </p>
+        <div class="hero-actions">
+          <a href="#sobre" class="btn btn-gold">
+            Conheça a trajetória
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+          <a href="#plano" class="btn btn-ghost">Ideias e iniciativas</a>
+        </div>
+      </div>
+
+      <div class="hero-image-col fade-in">
+        <div class="hero-frame">
+          <div class="border-box"></div>
+          <div class="glow-bg"></div>
+          <div class="accent-box"></div>
+          <img
+            src="hero.jpg"
+            alt="Retrato institucional de Wick Ryan, empreendedor amazonense"
+            class="img-hero"
+            width="800"
+            height="1000"
+            loading="eager"
+          />
+          <div class="hero-badge">
+            <div class="eyebrow">Origem</div>
+            <div class="value">Amazonas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-stats">
+      <div class="divider-gold"></div>
+      <div class="grid-4-stats">
+        <div class="stat-cell">
+          <div class="stat-number">1999</div>
+          <div class="stat-label">Nascido em Benjamin Constant</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Países na trajetória: BR·CO·PE</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">03</div>
+          <div class="stat-label">Frentes de atuação: negócios, design e voz pública</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number">AM</div>
+          <div class="stat-label">Raiz e atuação no Amazonas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <section class="marquee-section" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="sobre" class="section" style="position:relative;overflow:hidden;">
+    <div class="container about-grid">
+      <div class="about-image-wrap">
+        <img
+          src="jaguar.png"
+          alt=""
+          aria-hidden="true"
+          class="about-jaguar"
+        />
+        <div class="about-img-accent"></div>
+        <div class="about-img-badge">Amazonas · 1999</div>
+        <img
+          src="about.jpg"
+          alt="Wick Ryan em momento institucional"
+          class="img-about"
+          width="700"
+          height="875"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-content">
+        <span class="eyebrow gold">01 — Biografia</span>
+        <h2 class="about-title">Do Alto Solimões à<br>construção de uma<br><span class="gold italic">visão regional.</span></h2>
+        <div class="about-text fade-up">
+          <p><strong>Nascido em 1999</strong> em Benjamin Constant, no coração do Alto Solimões, Wick Ryan cresceu em uma família matriarcal — formado pela presença determinante da mãe e da avó, que ensinaram desde cedo o valor do trabalho, da palavra e da independência.</p>
+          <p>Em 2016, mudou-se para Manaus para estudar no Colégio Militar da Polícia Militar, onde absorveu disciplina, responsabilidade e o sentido público de servir. No ano seguinte, foi para a Bolívia cursar Medicina, ampliando sua visão de mundo sem jamais perder a conexão com a Amazônia.</p>
+          <p>De volta à capital amazonense, construiu sua trajetória do zero — atuou no comércio, na logística urbana, no mercado de crédito consignado e, em 2022, fundou sua própria promotora financeira. Hoje atua também em design e comunicação, sempre atento à realidade econômica e social do Amazonas.</p>
+          <p class="highlight">É essa trajetória de superação e independência que sustenta a presença pública de Wick: uma voz amazonense contemporânea, comprometida com inovação, sustentabilidade e desenvolvimento regional.</p>
+        </div>
+
+        <div class="timeline fade-up">
+          <span class="eyebrow gold timeline-title">Linha do tempo</span>
+          <ol class="timeline-list" id="timelineList">
+            <!-- Injected by JS -->
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLAN (PROPOSALS) ===== -->
+  <section id="plano" class="section">
+    <div class="plan-pattern" aria-hidden="true"></div>
+    <div class="container">
+      <div class="plan-header">
+        <div>
+          <span class="eyebrow gold">02 — Ideias e Iniciativas</span>
+          <h2 class="plan-title">O futuro da <span class="gold">Amazônia</span><br>exige novas <span class="italic">soluções.</span></h2>
+        </div>
+        <div class="plan-desc fade-up">
+          Quatro eixos de pensamento que articulam infraestrutura, energia limpa, responsabilidade ambiental e inovação para o desenvolvimento regional.
+        </div>
+      </div>
+
+      <div class="plan-grid" id="proposalsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUES ===== -->
+  <section id="valores" class="section">
+    <div class="plan-pattern" aria-hidden="true" style="opacity:0.02;"></div>
+    <div class="container">
+      <div style="max-width:48rem;margin-bottom:4rem;">
+        <span class="eyebrow gold">03 — Visão</span>
+        <h2 class="values-title">Princípios que orientam<br>uma presença pública <span class="gold italic">contemporânea.</span></h2>
+      </div>
+      <div class="grid-3" id="valuesGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section id="contato">
+    <img src="amazon-river.jpg" alt="" aria-hidden="true" class="cta-river-bg" width="1600" height="900" loading="lazy" />
+    <div class="cta-overlay"></div>
+    <img src="jaguar.png" alt="" aria-hidden="true" class="cta-jaguar" />
+    <div class="container" style="position:relative;">
+      <div style="max-width:48rem;">
+        <span class="eyebrow gold">04 — Contato</span>
+        <h2 class="cta-title">Amazonas, identidade<br>e <span class="gold italic">transformação.</span></h2>
+        <p class="cta-text">Diálogo aberto com instituições, lideranças, empreendedores e cidadãos que acreditam em uma Amazônia mais inovadora, sustentável e conectada ao futuro.</p>
+        <div class="cta-actions fade-up">
+          <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            Entrar em contato
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+          <a href="#plano" class="btn btn-ghost">Reler as ideias</a>
+        </div>
+
+        <div class="cta-whatsapp-title">
+          <span class="eyebrow" style="color:rgba(252,193,4,0.8);">Comunidades no WhatsApp</span>
+        </div>
+        <div class="cta-whatsapp-links fade-up">
+          <a href="https://chat.whatsapp.com/FkjIQLO5J1W1K4YRoKlPOB?mode=gi_t" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Apoiadores Wick Ryan
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+          <a href="https://chat.whatsapp.com/J0YiTzxdDlYLa602x2or9L?mode=gi_t" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Denúncias
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXTERNAL LINK TOAST (Opção A) ===== -->
+  <div class="toast-overlay" id="toastOverlay">
+    <div class="toast-box">
+      <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <h3 class="toast-title">Conteúdo externo</h3>
+      <p class="toast-text">Este link abre um site que precisa de internet.</p>
+      <ol class="toast-steps">
+        <li>Desconecte-se do WiFi <strong>"WickRyan-ESP32"</strong></li>
+        <li>Ative seus dados móveis (4G/5G)</li>
+        <li>Volte para a aba que abriu — ela carregará sozinha</li>
+      </ol>
+      <button class="btn btn-gold" onclick="closeToast()">Entendi, voltar ao site</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand-name">Wick <span>Ryan</span></div>
+        <p class="footer-desc">Empreendedor amazonense. Voz pública dedicada à inovação, à sustentabilidade e ao desenvolvimento regional do Amazonas.</p>
+        <p class="footer-tagline">Uma visão moderna para o Amazonas.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-title">Navegação</div>
+        <a href="#sobre">Biografia</a>
+        <a href="#plano">Ideias e Iniciativas</a>
+        <a href="#valores">Visão</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="footer-social">
+        <div class="footer-nav-title" style="align-self:flex-start;">Acompanhe</div>
+        <div class="footer-social-icons">
+          <a href="https://www.instagram.com/wickryanam" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram @wickryanam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@WickRyanAM" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube @WickRyanAM">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <a href="https://x.com/wickryanam" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X (Twitter) @wickryanam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7.5 9.5L4.5 20h2l6-7 6 7H22l-7.5-10L21.5 4h-2l-5.5 6.5L8.5 4H4z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@wickryanam" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="TikTok @wickryanam">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4h4a4 4 0 0 0 4 4"/></svg>
+          </a>
+          <a href="https://queroapoiar.com.br/wickryan" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Apoie Wick Ryan — Apoia.me">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </a>
+        </div>
+        <img
+          src="candidato.jpg"
+          alt="Pré-candidato"
+          class="img-candidato"
+        />
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div>© <span id="currentYear"></span> Wick Ryan. Todos os direitos reservados.</div>
+      <div>Manaus · Amazonas · Brasil</div>
+      <div>Um projeto <a href="https://devstao.dev" target="_blank" rel="noopener noreferrer">DEVstão</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== DATA =====
+    const MARQUEE_WORDS = [
+      "Visão Regional", "Renovação de Ideias", "Identidade Amazônica",
+      "Inovação Pública", "Hidrovias", "Energia Limpa", "Sustentabilidade"
+    ];
+
+    const PROPOSALS = [
+      {
+        n: "01",
+        title: "Hidrovias e Infraestrutura",
+        text: "Defesa de um plano nacional de hidrovias e dragagem dos rios amazônicos, com portos modernos no interior e logística eficiente para integrar o estado.",
+        icon: "waves",
+        detail: "Os rios <strong>Solimões, Negro e Amazonas</strong> formam a maior bacia hidrográfica do mundo, mas o potencial logístico do Amazonas permanece subutilizado. A proposta prevê: dragagem contínua dos principais leitos navegáveis, <strong>terminais portuários modulares</strong> no interior (Tabatinga, São Paulo de Olivença, Coari, Itacoatiara), integração multimodal com rodovias estaduais e redução do custo frete para mercadorias. O objetivo é transformar os rios em verdadeiros <strong>corredores econômicos</strong> que conectem o interior aos mercados nacional e internacional."
+      },
+      {
+        n: "02",
+        title: "Energia Limpa e Regional",
+        text: "Estímulo a fazendas aquáticas e matrizes renováveis adaptadas à realidade amazônica, levando energia digna e oportunidades às comunidades ribeirinhas.",
+        icon: "zap",
+        detail: "Mais de <strong>1 milhão de amazonenses</strong> ainda vivem sem acesso a energia elétrica confiável. As <strong>fazendas aquáticas</strong> — painéis solares flutuantes em lagos e represas — podem gerar energia limpa sem desmatar um metro sequer. Combinadas com <strong>turbinas hidrocinéticas</strong> de baixo impacto em rios de correnteza, essas soluções levam eletricidade digna a comunidades isoladas, viabilizando escolas, postos de saúde, sistemas de purificação de água e pequenos negócios locais."
+      },
+      {
+        n: "03",
+        title: "Responsabilidade Ambiental",
+        text: "Defesa da responsabilização efetiva de gestores públicos por crimes e omissões ambientais, com transparência, dados abertos e fiscalização contínua.",
+        icon: "scale",
+        detail: "O Amazonas perdeu mais de <strong>2.000 km² de floresta por ano</strong> entre crimes ambientais, grilagem e queimadas ilegais. A proposta defende: <strong>responsabilização objetiva</strong> de gestores públicos por omissão fiscalizatória, criação de um <strong>observatório de dados ambientais abertos</strong> com tecnologias de satélite e geoprocessamento, transparência total em multas e licenças ambientais, e punição exemplar para crimes contra a floresta — independentemente do poder econômico ou político do infrator."
+      },
+      {
+        n: "04",
+        title: "Indústria Verde e Inovação",
+        text: "Indústrias Waste-to-Energy e cadeias produtivas sustentáveis: transformar resíduos em energia, gerar empregos qualificados e cidades mais limpas.",
+        icon: "recycle",
+        detail: "Transformar resíduos urbanos em energia (<strong>Waste-to-Energy</strong>) é uma solução viável para Manaus e cidades médias do estado, reduzindo lixões e gerando eletricidade. Paralelamente, a <strong>bioeconomia amazônica</strong> oferece um potencial bilionário: fitoterápicos, cosméticos naturais, óleos vegetais, alimentos funcionais e novos materiais a partir da biodiversidade. O plano inclui incentivos fiscais para indústrias verdes, <strong>centros de inovação tecnológica</strong> no interior e capacitação profissional voltada à economia sustentável."
+      }
+    ];
+
+    const VALUES_DATA = [
+      { title: "Renovação de Ideias", text: "Pensamento contemporâneo aplicado aos desafios da Amazônia.", icon: "lightbulb",
+        detail: "A renovação de ideias é a base para superar o pensamento político tradicional que trava o Amazonas há décadas. Wick defende <strong>liberdade econômica, inovação tecnológica e gestão pública eficiente</strong> — rompendo com modelos ultrapassados. É preciso <strong>repensar a Zona Franca de Manaus</strong> e buscar alternativas que gerem desenvolvimento real para o interior e a capital." },
+      { title: "Floresta de Pé", text: "Desenvolvimento que preserva o bioma e valoriza quem vive dele.", icon: "leaf",
+        detail: "A <strong>bioeconomia</strong> é o caminho para transformar a floresta em um ativo econômico sem destruí-la. Investir em <strong>fitoterápicos, cosméticos naturais, óleos vegetais e alimentos funcionais</strong> gera renda para comunidades ribeirinhas e indígenas. A floresta em pé vale mais do que derrubada — e o desenvolvimento regional precisa remunerar quem a protege." },
+      { title: "Identidade Amazônica", text: "O Amazonas como protagonista das decisões nacionais.", icon: "map",
+        detail: "O Amazonas não pode ser coadjuvante nas decisões que afetam seu futuro. Wick defende <strong>protagonismo político e econômico</strong> no cenário nacional, com voz ativa em debates sobre infraestrutura, meio ambiente, educação e inovação. A identidade amazônica precisa ser <strong>representada com orgulho, competência e visão estratégica</strong> em Brasília." },
+      { title: "Empreendedorismo", text: "Ambiente de negócios que gera renda e oportunidade local.", icon: "rocket",
+        detail: "Wick construiu sua trajetória do zero — comércio, logística, crédito, design. Essa experiência mostra que o Amazonas precisa de <strong>menos burocracia e mais liberdade econômica</strong>. A proposta inclui <strong>incentivos fiscais inteligentes, crédito acessível e desburocratização</strong> para pequenos e médios negócios gerarem emprego no estado inteiro." },
+      { title: "Inovação Pública", text: "Tecnologia, dados e conectividade a serviço da sociedade.", icon: "cpu",
+        detail: "A gestão pública precisa entrar no século XXI. Wick defende <strong>tecnologia, dados abertos e conectividade</strong> para um governo mais eficiente e transparente. Isso inclui <strong>digitalização de serviços públicos, portais de transparência em tempo real</strong> e políticas públicas baseadas em evidências — não em achismo ou clientelismo." },
+      { title: "Compromisso Institucional", text: "Postura ética, transparente e dedicada ao interesse público.", icon: "shield",
+        detail: "A crítica de Wick à <strong>pior classe política do Brasil</strong> não é vazia — é um chamado à responsabilidade. Compromisso institucional significa: <strong>conduta ética intransigente, prestação de contas permanente, combate firme à corrupção</strong> e defesa do interesse público acima de interesses pessoais ou partidários. Cada mandato deve ser instrumento de serviço, não de privilégio." }
+    ];
+
+    const TIMELINE = [
+      { year: "1999", text: "Nasce em Benjamin Constant, no Alto Solimões." },
+      { year: "2016", text: "Ingressa no Colégio Militar da PM em Manaus." },
+      { year: "2017", text: "Inicia o curso de Medicina na Bolívia." },
+      { year: "2019", text: "Retorna a Manaus e inicia sua trajetória empreendedora." },
+      { year: "2020", text: "Atua no mercado de crédito consignado." },
+      { year: "2022", text: "Funda sua promotora financeira e expande para design." }
+    ];
+
+    // ===== SIMPLE SVG ICONS =====
+    function getIcon(name) {
+      const icons = {
+        waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
+        zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+        scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 11h8"/><path d="M12 7v8"/></svg>',
+        recycle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7H3v4"/><path d="M21 3l-6 6"/><path d="M18 13v4h-4"/><path d="M11 21l6-6"/><path d="M17 7A5 5 0 0 0 7 7"/><path d="M7 17a5 5 0 0 0 10 0"/></svg>',
+        lightbulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+        leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+        map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+        cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>'
+      };
+      return icons[name] || '';
+    }
+
+    // ===== RENDER FUNCTIONS =====
+    function renderMarquee() {
+      const track = document.getElementById('marqueeTrack');
+      const words = [...MARQUEE_WORDS, ...MARQUEE_WORDS];
+      track.innerHTML = words.map((w, i) =>
+        `<span class="marquee-item">${w} <span class="marquee-dot"></span></span>`
+      ).join('');
+    }
+
+    function renderProposals() {
+      const grid = document.getElementById('proposalsGrid');
+      grid.innerHTML = PROPOSALS.map((p, i) =>
+        `<div class="plan-card" onclick="toggleProposal(this)" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')event.preventDefault(),toggleProposal(this)">
+          <div class="plan-card-hoverline"></div>
+          <div class="plan-card-header">
+            <span class="eyebrow gold">${p.n}</span>
+            <span class="plan-card-icon">${getIcon(p.icon)}</span>
+          </div>
+          <h3 class="plan-card-title">${p.title}</h3>
+          <p class="plan-card-text">${p.text}</p>
+          <div class="plan-card-detail">
+            <div class="plan-card-detail-inner">${p.detail || ''}</div>
+          </div>
+          <svg class="plan-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+        </div>`
+      ).join('');
+    }
+
+    function renderValues() {
+      const grid = document.getElementById('valuesGrid');
+      grid.innerHTML = VALUES_DATA.map((v) =>
+        `<div class="value-card" onclick="toggleValue(this)" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' ')event.preventDefault(),toggleValue(this)">
+          <div class="value-card-hoverline"></div>
+          <div class="value-icon">${getIcon(v.icon)}</div>
+          <h3 class="value-card-title">${v.title}</h3>
+          <p class="value-card-text">${v.text}</p>
+          <div class="value-card-detail">
+            <div class="value-card-detail-inner">${v.detail || ''}</div>
+          </div>
+        </div>`
+      ).join('');
+    }
+
+    function renderTimeline() {
+      const list = document.getElementById('timelineList');
+      list.innerHTML = TIMELINE.map((t) =>
+        `<li class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-year">${t.year}</div>
+          <div class="timeline-text">${t.text}</div>
+        </li>`
+      ).join('');
+    }
+
+    // ===== PROPOSAL TOGGLE =====
+    function toggleProposal(card) {
+      card.classList.toggle('is-open');
+    }
+
+    // ===== VALUE TOGGLE =====
+    function toggleValue(card) {
+      card.classList.toggle('is-open');
+    }
+
+    // ===== TOAST =====
+    // closeToast PRECISA estar no escopo global porque o HTML usa onclick="closeToast()"
+    function closeToast() {
+      const overlay = document.getElementById('toastOverlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    // ===== MOBILE MENU =====
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('mobileNavBtn').classList.remove('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Render dynamic content
+      renderMarquee();
+      renderProposals();
+      renderValues();
+      renderTimeline();
+
+      // Current year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobileNavBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        menuBtn.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+      });
+
+      // Close mobile menu on outside click
+      document.addEventListener('click', function(e) {
+        if (mobileMenu.classList.contains('open') &&
+            !mobileMenu.contains(e.target) &&
+            !menuBtn.contains(e.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      // Scroll animations (IntersectionObserver)
+      const animElements = document.querySelectorAll('.fade-up, .fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      animElements.forEach(el => observer.observe(el));
+
+      // ===== OPÇÃO A: Links Externos (T03) =====
+      function isExternalLink(href) {
+        if (!href || href.startsWith('#') || href.startsWith('/')) return false;
+        try {
+          const url = new URL(href);
+          // Links para o próprio domínio não são externos
+          return url.hostname !== window.location.hostname;
+        } catch {
+          return false;
+        }
+      }
+
+      // Intercepta todos os cliques em links externos
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('a');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        if (!isExternalLink(href)) return;
+
+        // Permite o link abrir em nova aba (target="_blank" já está nos links)
+        // Mostra o toast com instruções
+        setTimeout(function() {
+          document.getElementById('toastOverlay').classList.add('active');
+        }, 500);
+      });
+
+      // ===== QR Code não é gerado pelo ESP32 (RF-15) =====
+      // O QR Code do WiFi será produzido externamente (panfleto, material gráfico).
+      // O ESP32 apenas serve a página quando o usuário conectar na rede.
+      // Dados do WiFi para o QR Code externo → editáveis no CONFIG.wifi acima.
+    });
+  </script>
+</body>
+</html>
